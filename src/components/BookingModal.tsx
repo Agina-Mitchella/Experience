@@ -150,7 +150,7 @@ ${trimmedName}`;
           notificationEmail: targetEmail,
         }),
       });
-      if (response.ok) {
+      if (response.ok && response.headers.get('content-type')?.includes('application/json') && (await response.json()).success) {
         savedVia.push('server');
       }
     } catch {

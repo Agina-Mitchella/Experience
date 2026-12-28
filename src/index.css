@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --bg-cream: #F7F3EC;
+  --bg-cream: #fffbf0;
   --bg-paper: #EFEAE0;
   --bg-forest: #1A2E22;
   --bg-forest-deep: #132219;
@@ -28,7 +28,7 @@
   }
 
   body {
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
     background-color: var(--bg-cream);
     color: var(--ink-forest);
     overflow-x: hidden;
@@ -51,24 +51,24 @@
 
 @layer utilities {
   .font-display {
-    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-family: Fraunces, Georgia, 'Times New Roman', serif;
   }
 
   .font-sans {
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
   }
 
   .font-mono {
-    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    font-family: ui-monospace, SFMono-Regular, monospace;
     font-variant-numeric: tabular-nums;
   }
 
   /* Compatibility aliases for preserved Admin Dashboard & secondary components */
   .font-editorial {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: Fraunces, Georgia, serif;
   }
   .font-syne {
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-family: 'DM Sans', system-ui, sans-serif;
   }
 
   .editorial-underline {

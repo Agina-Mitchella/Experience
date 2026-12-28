@@ -1,3 +1,5 @@
+import { MonsielConcept } from './MonsielConcept';
+import { ProjectArt } from './SelectedWorkSection';
 import React, { useState, useEffect } from 'react';
 import {
   ArrowLeft,
@@ -49,7 +51,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({
     setIsLightboxOpen(false);
     setZoom(1);
     setActiveFlowId(study.lifecycleFlows?.[0]?.id || '');
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, [study.id, study.lifecycleFlows]);
 
   // Allow ESC to close lightbox
@@ -72,6 +74,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({
     }
   };
 
+  const illustrated = study.id === 'monsiel' || study.id === 'endurance-wellness';
   const peers = study.isTemplate
     ? allStudies.filter((c) => c.isTemplate)
     : allStudies.filter((c) => !c.isTemplate);
@@ -139,12 +142,6 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({
           <span>{study.category}</span>
           <span aria-hidden="true">·</span>
           <span>{study.year}</span>
-          {study.journeyStages && study.journeyStages.length > 0 && (
-            <>
-              <span aria-hidden="true">·</span>
-              <span>{study.journeyStages.join(' → ')}</span>
-            </>
-          )}
         </p>
 
         <h1 className="font-display text-[clamp(2.1rem,4vw,3.3rem)] leading-[1.1] font-semibold text-[#182C20] tracking-[-0.02em] max-w-4xl">
@@ -155,25 +152,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({
           {study.subtitle}
         </p>
 
-        {/* Quick Skim Summary Grid */}
-        <dl className="pt-6 border-t border-[#182C20]/14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
-          <div>
-            <dt className="font-mono text-xs text-[#46584D] mb-1">Client / Context</dt>
-            <dd className="font-medium text-[#182C20]">{study.client}</dd>
-          </div>
-          <div>
-            <dt className="font-mono text-xs text-[#46584D] mb-1">My role</dt>
-            <dd className="font-medium text-[#182C20]">{study.role}</dd>
-          </div>
-          <div>
-            <dt className="font-mono text-xs text-[#46584D] mb-1">Relationship</dt>
-            <dd className="font-medium text-[#182C20]">{study.relationship || 'Project'}</dd>
-          </div>
-          <div>
-            <dt className="font-mono text-xs text-[#46584D] mb-1">Status</dt>
-            <dd className="font-medium text-[#182C20]">{study.status || study.year}</dd>
-          </div>
-        </dl>
+        <p className="font-medium">{study.role}</p>
       </header>
 
       {/* Honest Asset / Template Notice Banner */}
@@ -190,13 +169,15 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({
       {!study.isTemplate && (
         <figure className="max-w-5xl mx-auto px-5 sm:px-8 pb-12 sm:pb-16">
           <div className="relative rounded-3xl overflow-hidden bg-[#EFEAE0] border border-[#182C20]/12 group">
-            {!heroImgFailed ? (
+            {illustrated ? (
+              <div className="case-art"><ProjectArt study={study} /></div>
+            ) : !heroImgFailed ? (
               <img
                 src={study.heroImage}
                 alt={study.title}
                 referrerPolicy="no-referrer"
                 onError={() => setHeroImgFailed(true)}
-                className="w-full max-h-[580px] object-cover object-top"
+                className="w-full max-h-[580px] object-contain"
               />
             ) : (
               <div className="w-full h-72 flex items-center justify-center bg-[#EFEAE0] text-[#46584D] text-sm">
@@ -204,7 +185,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({
               </div>
             )}
 
-            {!heroImgFailed && (
+            {!illustrated && !heroImgFailed && (
               <button
                 type="button"
                 onClick={() => {
@@ -468,155 +449,33 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({
           ===================================================================== */}
       <div className="max-w-5xl mx-auto px-5 sm:px-8 pb-16 space-y-12">
         <div className="border-t border-[#182C20]/14 divide-y divide-[#182C20]/12">
-          {/* 1. Overview */}
-          <section className="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8">
-            <h2 className="md:col-span-4 font-display text-xl sm:text-2xl font-semibold text-[#182C20]">
-              01. Project overview & context
-            </h2>
-            <p className="md:col-span-8 text-sm sm:text-base text-[#46584D] leading-[1.72]">
-              {study.overview || study.subtitle}
-            </p>
-          </section>
-
-          {/* 2. Business objective */}
-          <section className="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8">
-            <h2 className="md:col-span-4 font-display text-xl sm:text-2xl font-semibold text-[#182C20]">
-              02. Business objective
-            </h2>
-            <p className="md:col-span-8 text-sm sm:text-base text-[#46584D] leading-[1.72]">
-              {study.businessObjective || study.problem}
-            </p>
-          </section>
-
-          {/* 3. Audience & customer problem */}
-          <section className="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8">
-            <h2 className="md:col-span-4 font-display text-xl sm:text-2xl font-semibold text-[#182C20]">
-              03. Audience & customer problem
-            </h2>
-            <p className="md:col-span-8 text-sm sm:text-base text-[#46584D] leading-[1.72]">
-              {study.audienceProblem || study.problem}
-            </p>
-          </section>
-
-          {/* 4. My role & responsibilities */}
-          <section className="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8">
-            <h2 className="md:col-span-4 font-display text-xl sm:text-2xl font-semibold text-[#182C20]">
-              04. My role & responsibilities
-            </h2>
-            <ul className="md:col-span-8 space-y-2.5 text-sm sm:text-base text-[#46584D] leading-relaxed">
-              {(study.roleDetails && study.roleDetails.length > 0 ? study.roleDetails : [study.role]).map((item) => (
-                <li key={item} className="flex items-start gap-3">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#A8335B] mt-2.5 shrink-0" aria-hidden="true" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          {/* 5. Insights & strategy */}
-          <section className="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8">
-            <h2 className="md:col-span-4 font-display text-xl sm:text-2xl font-semibold text-[#182C20]">
-              05. Insights & strategy
-            </h2>
-            <ul className="md:col-span-8 space-y-2.5 text-sm sm:text-base text-[#46584D] leading-relaxed">
-              {(study.insightsAndStrategy && study.insightsAndStrategy.length > 0
-                ? study.insightsAndStrategy
-                : [study.userResearch]
-              ).map((item) => (
-                <li key={item} className="flex items-start gap-3">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#1E615B] mt-2.5 shrink-0" aria-hidden="true" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          {/* 6. Creative & design execution */}
-          <section className="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8">
-            <h2 className="md:col-span-4 font-display text-xl sm:text-2xl font-semibold text-[#182C20]">
-              06. Creative & design execution
-            </h2>
-            <ul className="md:col-span-8 space-y-2.5 text-sm sm:text-base text-[#46584D] leading-relaxed">
-              {(study.creativeExecution && study.creativeExecution.length > 0
-                ? study.creativeExecution
-                : study.designHighlights
-              ).map((item) => (
-                <li key={item} className="flex items-start gap-3">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#C8523B] mt-2.5 shrink-0" aria-hidden="true" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          {/* 7. Final deliverables */}
-          <section className="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8">
-            <h2 className="md:col-span-4 font-display text-xl sm:text-2xl font-semibold text-[#182C20]">
-              07. Final deliverables
-            </h2>
-            <ul className="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm sm:text-base text-[#182C20]">
-              {(study.deliverables && study.deliverables.length > 0
-                ? study.deliverables
-                : study.tags?.design || []
-              ).map((item) => (
-                <li key={item} className="border-b border-[#182C20]/8 pb-2">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          {/* 8. Outcomes & learnings */}
-          <section className="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8">
-            <h2 className="md:col-span-4 font-display text-xl sm:text-2xl font-semibold text-[#182C20]">
-              08. Outcomes & learnings
-            </h2>
-            <div className="md:col-span-8 space-y-6">
-              {study.impactMetrics && study.impactMetrics.length > 0 && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {study.impactMetrics.map((m) => (
-                    <div
-                      key={m.label}
-                      className="p-5 rounded-2xl bg-[#EFEAE0] border border-[#182C20]/10 space-y-1"
-                    >
-                      <p className="font-mono text-2xl font-semibold text-[#182C20]">{m.value}</p>
-                      <p className="text-xs font-semibold text-[#182C20]">{m.label}</p>
-                      <p className="text-xs text-[#46584D] leading-snug">{m.description}</p>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              <ul className="space-y-2.5 text-sm sm:text-base text-[#46584D] leading-relaxed">
-                {(study.outcomesAndLearnings && study.outcomesAndLearnings.length > 0
-                  ? study.outcomesAndLearnings
-                  : ['Qualitative outcomes only — verified performance metrics are added when available.']
-                ).map((item) => (
-                  <li key={item} className="flex items-start gap-3">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#182C20]/50 mt-2.5 shrink-0" aria-hidden="true" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-
-          {/* Asset Checklist for Unpublished Marketing Templates */}
-          {study.isTemplate && study.assetChecklist && study.assetChecklist.length > 0 && (
-            <section className="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8">
-              <h2 className="md:col-span-4 font-display text-xl sm:text-2xl font-semibold text-[#A8335B]">
-                Assets needed to publish
-              </h2>
-              <ul className="md:col-span-8 space-y-2.5 text-sm text-[#182C20] bg-[#EFEAE0] p-6 rounded-2xl border border-[#182C20]/12">
-                {study.assetChecklist.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5">
-                    <span className="font-mono text-xs text-[#A8335B] mt-0.5">[ ]</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
+          {study.id === 'monsiel' && <MonsielConcept />}
+          <div className="case-body divide-y divide-[#182C20]/12">
+            <section>
+              <h2>The brief</h2>
+              <p>{study.audienceProblem || study.problem || study.overview || study.subtitle}</p>
+            </section>
+            <section>
+              <h2>What I made</h2>
+              <ul>
+                {(study.creativeExecution?.length ? study.creativeExecution : study.designHighlights).map(line =>
+                  <li key={line}>{line}</li>
+                )}
               </ul>
             </section>
-          )}
+            {!!study.outcomesAndLearnings?.length && (
+              <section>
+                <h2>What I learned</h2>
+                <ul>{study.outcomesAndLearnings.map(line => <li key={line}>{line}</li>)}</ul>
+              </section>
+            )}
+            {!!study.deliverables?.length && (
+              <section>
+                <h2>Deliverables</h2>
+                <ul>{study.deliverables.map(line => <li key={line}>{line}</li>)}</ul>
+              </section>
+            )}
+          </div>
 
           {/* Optional Technical Architecture Subsection */}
           {(study.technicalArchitecture || study.engineeringArchitecture) && (
@@ -628,9 +487,9 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({
                 className="w-full flex items-center justify-between gap-4 text-left cursor-pointer group"
               >
                 <div>
-                  <p className="font-mono text-xs text-[#46584D] mb-1">Optional subsection</p>
+
                   <h2 className="font-display text-xl font-semibold text-[#182C20] group-hover:text-[#A8335B] transition-colors">
-                    Technical architecture & implementation notes
+                    How I built it
                   </h2>
                 </div>
                 {showTech ? (
@@ -703,7 +562,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({
           <button
             type="button"
             onClick={onGetInTouch}
-            className="px-6 py-3 bg-[#D45880] hover:bg-[#BA4269] text-white text-sm font-medium rounded-full transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="px-6 py-3 bg-[#A8335B] hover:bg-[#8a2346] text-white text-sm font-medium rounded-full transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             Get in touch
           </button>

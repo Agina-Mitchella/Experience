@@ -72,7 +72,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenBooking })
           message: trimmedMessage,
         }),
       });
-      if (response.ok) {
+      if (response.ok && response.headers.get('content-type')?.includes('application/json') && (await response.json()).success) {
         serverSaved = true;
       }
     } catch {
@@ -115,17 +115,17 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenBooking })
 
   return (
     <section id="contact" className="bg-[#F7F3EC] text-[#182C20] py-20 sm:py-24">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+      <div className="wrap">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column: Direct Channels */}
           <div className="lg:col-span-5 space-y-8">
             <div className="space-y-3">
               <p className="font-mono text-xs text-[#A8335B] tracking-wide">Contact</p>
               <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#182C20] tracking-[-0.015em]">
-                Let's create something that makes an impact.
+                Let’s talk.
               </h2>
               <p className="text-sm sm:text-base text-[#46584D] leading-relaxed">
-                I'm open to full-time opportunities, freelance collaborations and contract work across growth design, digital experiences and marketing.
+                I’m open to full-time roles, contracts and freelance projects.
               </p>
             </div>
 
@@ -175,7 +175,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenBooking })
               </div>
 
               <div className="py-3.5">
-                <p className="text-xs text-[#46584D] mb-1.5">Verified profiles</p>
+                <p className="text-xs text-[#46584D] mb-1.5">Find me on</p>
                 <div className="flex flex-wrap items-center gap-5 text-sm font-medium">
                   <a
                     href={linkedinUrl}
@@ -206,7 +206,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenBooking })
                 className="inline-flex items-center gap-2 px-6 py-3 border border-[#182C20]/25 hover:border-[#182C20] hover:bg-[#182C20] hover:text-[#F7F3EC] text-[#182C20] text-sm font-medium rounded-full transition-colors cursor-pointer"
               >
                 <Calendar className="w-4 h-4" />
-                <span>Schedule a 15-min intro chat</span>
+                <span>Request a 15-minute call</span>
               </button>
               <p className="text-xs text-[#46584D] mt-2">
                 Nairobi timezone · EAT (UTC+3)
