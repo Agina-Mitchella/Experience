@@ -1,0 +1,9 @@
+{
+  "note": "Primary portfolio data is authored in src/data/portfolioData.ts to keep assets modular and free of embedded base64 blobs.",
+  "owner": "Mitchella Agina",
+  "title": "Growth & Digital Experience Designer",
+  "email": "uxagina@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/mitchella-agina/",
+  "github": "https://github.com/Agina-Mitchella",
+  "projects": ["sol-ecommerce", "chickmagnet", "monsiel", "westminster-consulting", "worklin-sauti-ai"]
+}

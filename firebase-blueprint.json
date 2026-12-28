@@ -1,0 +1,24 @@
+{
+  "entities": {
+    "portfolio": {
+      "title": "Portfolio Data",
+      "description": "Stores the entire portfolio state for Mitchella Agina UX/UI Portfolio",
+      "type": "document",
+      "path": "portfolio/data",
+      "fields": {
+        "hero": { "type": "map", "description": "Hero section content" },
+        "about": { "type": "map", "description": "About section content" },
+        "services": { "type": "array", "description": "Services list" },
+        "caseStudies": { "type": "array", "description": "Case studies list" },
+        "testimonials": { "type": "array", "description": "Testimonials list" },
+        "timeline": { "type": "array", "description": "Story timeline items" },
+        "skills": { "type": "array", "description": "Skills and categories" },
+        "processSteps": { "type": "array", "description": "Process steps" },
+        "education": { "type": "array", "description": "Education items" },
+        "roiEstimator": { "type": "map", "description": "ROI estimator calculator config" },
+        "contactFooter": { "type": "map", "description": "Contact and footer details" },
+        "updatedAt": { "type": "string", "description": "Timestamp of last edit" }
+      }
+    }
+  }
+}
