@@ -6,13 +6,15 @@ import { SelectedWorkSection } from './components/SelectedWorkSection';
 import { ExpertiseSection } from './components/ExpertiseSection';
 import { AboutSection } from './components/AboutSection';
 import { ExperienceSection } from './components/ExperienceSection';
-import { ToolsSection } from './components/ToolsSection';
+
 import { ContactSection } from './components/ContactSection';
 import { CaseStudyPage } from './components/CaseStudyPage';
-import { BookingModal } from './components/BookingModal';
-import { AdminDashboard } from './components/admin/AdminDashboard';
+
 import { usePortfolioData } from './context/PortfolioContext';
 import { MITCHELLA_INFO } from './data/portfolioData';
+
+const AdminDashboard = React.lazy(() => import('./components/admin/AdminDashboard').then(m => ({default: m.AdminDashboard})));
+const BookingModal = React.lazy(() => import('./components/BookingModal').then(m => ({default: m.BookingModal})));
 
 function parseRoute() {
   if (typeof window === 'undefined') return { type: 'home' as const };
@@ -40,7 +42,7 @@ function parseRoute() {
 
 export default function App() {
   const { data } = usePortfolioData();
-  const caseStudies = data.caseStudies || [];
+  const caseStudies = data.caseStudies.filter(study => !study.isTemplate);
 
   const [route, setRoute] = useState(parseRoute);
   const [isBookingOpen, setIsBookingOpen] = useState(false);
@@ -107,11 +109,11 @@ export default function App() {
       if (sectionId) {
         const el = document.getElementById(sectionId);
         if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
+          el.scrollIntoView({ behavior: 'auto' });
           return;
         }
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }, 60);
   };
 
@@ -119,15 +121,15 @@ export default function App() {
     const slug = study.slug || study.id;
     window.history.pushState(null, '', `/work/${slug}`);
     setRoute({ type: 'case-study', slug });
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   if (route.type === 'admin') {
-    return <AdminDashboard onExit={() => navigateHome()} />;
+    return <React.Suspense fallback={<p>Opening dashboard…</p>}><AdminDashboard onExit={() => navigateHome()} /></React.Suspense>;
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F3EC] text-[#182C20] flex flex-col">
+    <div className="min-h-screen portfolio flex flex-col">
       {/* Accessible Skip Link */}
       <a
         href="#main-content"
@@ -157,7 +159,7 @@ export default function App() {
               This project URL does not exist.
             </h1>
             <p className="text-sm sm:text-base text-[#46584D]">
-              Head back to Selected Work to browse published case studies and marketing templates.
+              Head back to Selected Work to browse published case studies.
             </p>
             <button
               type="button"
@@ -169,43 +171,21 @@ export default function App() {
           </section>
         ) : (
           <>
-            {/* 1. Hero */}
-            <HeroSection
-              onExploreWork={() => {
-                document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              onGetInTouch={() => {
-                document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-            />
-
-            {/* 2. Selected Work */}
+            <HeroSection />
             <SelectedWorkSection
               caseStudies={caseStudies}
               onOpenCaseStudy={openCaseStudy}
             />
-
-            {/* 3. Expertise & Customer Journey */}
             <ExpertiseSection />
-
-            {/* 4. About Me */}
             <AboutSection />
-
-            {/* 5. Professional Experience */}
             <ExperienceSection />
-
-            {/* 6. Tools & Capabilities */}
-            <ToolsSection />
-
-            {/* 7. Contact */}
             <ContactSection onOpenBooking={() => setIsBookingOpen(true)} />
           </>
         )}
       </main>
 
-      {/* Quiet Editorial Footer */}
       <footer className="bg-[#132219] text-[#CBD5CE] py-10 px-5 sm:px-8 border-t border-[#F7F3EC]/10">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs sm:text-sm">
+        <div className="wrap flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs sm:text-sm">
           <div className="space-y-1">
             <p className="text-[#F7F3EC] font-medium">
               © {new Date().getFullYear()} {MITCHELLA_INFO.name}
@@ -242,7 +222,11 @@ export default function App() {
         </div>
       </footer>
 
-      <BookingModal isOpen={isBookingOpen} onClose={() => setIsBookingOpen(false)} />
+      {isBookingOpen && (
+        <React.Suspense fallback={<p role="status">Opening calendar…</p>}>
+          <BookingModal isOpen onClose={() => setIsBookingOpen(false)} />
+        </React.Suspense>
+      )}
     </div>
   );
 }

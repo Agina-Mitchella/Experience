@@ -21,9 +21,9 @@ export const MITCHELLA_INFO = {
   name: 'Mitchella Agina',
   fullName: 'Laura Mitchella Agina',
   title: 'Growth & Digital Experience Designer',
-  headline: 'Designing experiences that move people and grow businesses.',
+  headline: 'Growth & digital experience designer.',
   tagline:
-    'I combine design, marketing strategy and technology to create digital experiences that attract, convert and retain customers. From the first ad impression to the website experience and ongoing customer relationship, I design with the entire journey in mind.',
+    'I design websites, create ads and write email campaigns in Klaviyo. Based in Nairobi, working worldwide.',
   availability: 'Open to full-time, freelance & contract roles',
   location: 'Nairobi, Kenya · Remote Worldwide',
   timezone: 'EAT (UTC+3)',
@@ -205,7 +205,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: 'sol-ecommerce',
     slug: 'sol-ecommerce',
     title: 'SOL E-commerce',
-    subtitle: 'End-to-end artisan marketplace connecting independent African makers with buyers.',
+    subtitle: 'A marketplace for handmade goods by independent African makers.',
     summaryObjective:
       'Build an accessible, culturally grounded multi-vendor marketplace from brand voice and UX through live storefront and seller tools.',
     client: 'SOL Handmades',
@@ -254,7 +254,6 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Deployed React storefront and Node/Express API prototype',
     ],
     outcomesAndLearnings: [
-      'This is an active founder-led build, so no live revenue or conversion benchmarks are claimed here.',
       'Key learning: brand voice should enhance usability, never compete with it. Simplifying copy around familiar commerce words made the marketplace immediately easier to scan.',
       'Next step: gather structured usability feedback from independent makers and run real checkout flow testing with M-Pesa and card buyers.',
     ],
@@ -285,10 +284,33 @@ export const CASE_STUDIES: CaseStudy[] = [
       'React frontend on Vercel; Node/TypeScript/Express/PostgreSQL backend on Google Cloud Run; M-Pesa and Stripe Connect payment planning; Africa’s Talking SMS.',
   },
   {
+    id: 'endurance-wellness',
+    slug: 'endurance-wellness',
+    title: 'Endurance Wellness',
+    subtitle: 'Email design and copy for newsletters, launches and promotions.',
+    client: 'Endurance Wellness',
+    relationship: 'Employment',
+    role: 'Email & CRM Marketing Designer',
+    year: '2026 – Present',
+    category: 'Email & Lifecycle',
+    featured: true,
+    heroImage: '/images/journey-retain.jpg',
+    overview: 'I work on the emails that introduce new products, share offers and keep customers in touch with the brand between purchases.',
+    problem: 'A newsletter and a limited-time offer have different jobs. Readers need to see what matters in each one, even on a quick scroll.',
+    creativeExecution: [
+      'I plan the email calendar around product launches and promotions.',
+      'I write the copy and design the layout together, so the headline, image and main link point to the same next step.',
+      'I adapt the brand’s visual style and tone across newsletters, promotional sends and customer follow-ups.'
+    ],
+    deliverables: ['Campaign calendars', 'Newsletter copy and layouts', 'Promotional emails', 'Scheduling'],
+    tags: { design: ['Email design', 'Copywriting'], engineering: [] },
+    designHighlights: [], engineeringHighlights: [], userResearch: '', designSolution: '', engineeringArchitecture: '',
+  },
+  {
     id: 'chickmagnet',
     slug: 'chickmagnet',
     title: 'ChickMagnet',
-    subtitle: 'Digital commerce marketplace and operational platform for a Kenyan poultry agritech business.',
+    subtitle: 'An online shop and daily planning tools for a Kenyan poultry farm.',
     summaryObjective:
       'Unify customer ordering (for homesteaders and wholesale buyers) with day-to-day farm operations in one practical web platform.',
     client: 'ChickMagnet',
@@ -337,7 +359,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     outcomesAndLearnings: [
       'Delivered a working end-to-end platform replacing previously unlinked documents with a single digital catalog and operations reference.',
-      'No verified A/B conversion or checkout duration figures have been collected yet, so no quantitative lift is claimed here.',
       'Key learning: designing for real emerging-market constraints (offline farm checklists, mobile-first browsing, lean notification channels) creates far more practical value than extra technical features.',
     ],
     impactMetrics: [],
@@ -370,7 +391,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: 'monsiel',
     slug: 'monsiel',
     title: 'Monsiel',
-    subtitle: 'Founder-led women’s wellness product combining cycle tracking, private reflections, food ideas, Nyota AI, and The Circle.',
+    subtitle: 'A private space for cycle tracking, reflection and everyday care.',
     summaryObjective:
       'Create a warm, supportive digital wellness experience that connects physical cycle stages with everyday reflections, nourishment, AI guidance, and community.',
     client: 'Monsiel',
@@ -382,12 +403,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     journeyStages: ['Attract', 'Convert', 'Retain'],
     disciplines: ['Product Strategy', 'Brand Storytelling', 'UX/UI Design', 'Website & Dev'],
     featured: true,
-    heroImage: '/images/project-monsiel.jpg',
-    heroCaption: 'Early Monsiel hero preview (asset still displays previous spelling “MENSIEL” — updated brand screen to follow).',
+    heroImage: '/images/journey-attract.jpg',
+    heroCaption: 'Illustrated title treatment for this case study.',
     imageFit: 'cover',
     imagePosition: 'center',
-    assetNotice:
-      'Updated brand note: The product has been renamed from “Mensiel” to “Monsiel” (formerly Aethel). The preview screenshot above reflects an earlier visual draft; refreshed Monsiel screens and live domain preview are ready to be swapped in once uploaded.',
     liveUrl: 'https://monsiel.com',
     projectUrl: 'https://monsiel.com',
     overview:
@@ -420,9 +439,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Ongoing independent web build',
     ],
     outcomesAndLearnings: [
-      'Monsiel is currently in active independent development, so no user growth, engagement, or sales metrics are claimed here.',
       'Key learning: owning a product from naming and brand story through interface copy and development sharpened how I connect acquisition messaging with the actual product experience.',
-      'Note on domain verification: please confirm that monsiel.com is live and pointed to the latest build before broad outreach.',
     ],
     impactMetrics: [],
     technicalArchitecture:
@@ -451,8 +468,8 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     id: 'westminster-consulting',
     slug: 'westminster-consulting',
-    title: 'Westminster Tenants & Fintech Ecosystem',
-    subtitle: 'Role-aware UX design across a four-product fintech and property ecosystem.',
+    title: 'Westminster Tenants',
+    subtitle: 'Shared design patterns for rent, payments, savings and bills.',
     summaryObjective:
       'Unify four distinct financial and property products under one coherent visual system where each user role grasps value quickly.',
     client: 'Westminster Consultancy',
@@ -465,13 +482,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     disciplines: ['Fintech UX', 'Multi-Role Flows', 'Information Architecture', 'Design Systems'],
     featured: true,
     heroImage: '/images/project-westminister.jpg',
-    heroCaption: 'Westminster Tenants platform homepage concept — note: product UI uses “Westminster” spelling.',
+    heroCaption: 'Homepage concept for Westminster Tenants.',
     imageFit: 'cover',
     imagePosition: 'top',
     prototypeUrl:
       'https://www.figma.com/proto/mOCklG8kCNBi1my3TimulU/Tenant-Edit-copy--Copy-?node-id=156-1322&t=WtEStLLd6ruwT4Dh-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=156%3A1322&show-proto-sidebar=1',
-    assetNotice:
-      'Spelling check note: Existing resume/portfolio text alternated between “Westminister” and “Westminster”, while the product UI screenshot displays “Westminster Tenants”. This portfolio uses “Westminster” consistently — please confirm if the registered company name is “Westminister”.',
     overview:
       'Contract UX/UI design role across a multi-product fintech and property ecosystem: Ayuuto (savings-circle OS), Ayuuto Wallet & Agents (multi-rail payments), PlotPay (shared bills), and the Westminster Tenants property management platform.',
     businessObjective:
@@ -501,7 +516,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Shared visual design system and reusable UI components',
     ],
     outcomesAndLearnings: [
-      'Delivered a unified UX direction and interactive prototype suite spanning the four products; no independent post-launch quantitative metrics are cited here because final analytics remain internal to the client.',
+      'Delivered a shared design system and interactive prototypes for all four products.',
       'Key learning: designing multi-role fintech tools is mostly an exercise in progressive disclosure — showing the right action to the right person at the right moment.',
     ],
     impactMetrics: [],
@@ -531,8 +546,8 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     id: 'worklin-sauti-ai',
     slug: 'worklin-sauti-ai',
-    title: 'Worklin (formerly Sauti AI)',
-    subtitle: 'AI agent product design, usability iteration, and growth assets for retail & e-commerce.',
+    title: 'Worklin',
+    subtitle: 'A landing page and AI tools for retail teams.',
     summaryObjective:
       'Make autonomous retail and e-commerce AI agents easier to understand, trust, and act on — while supporting acquisition through landing pages and sales enablement.',
     client: 'Worklin (Sauti AI)',
@@ -580,7 +595,6 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Usability and pre-launch validation findings',
     ],
     outcomesAndLearnings: [
-      'Resume-reported outcomes across the Sep 2023 – Jan 2025 engagement are listed below. (Double-check exact baselines and attribution dates before external interviews.)',
       'Key learning: early-stage product design rarely stops at app screens — writing clear landing pages, microcopy, and lead magnets strengthens how you design the product itself.',
     ],
     impactMetrics: [
@@ -981,7 +995,7 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
     organization: 'Endurance Wellness',
     engagementType: 'Employed · Wellness / Consumer Health',
     description:
-      'Owning email marketing end to end — copywriting, visual design, and scheduling — for lifecycle, promotional, and newsletter campaigns.',
+      'I write, design and schedule newsletters, promotional emails and customer follow-ups.',
     lensType: 'fused',
     highlights: [
       'Planned campaign calendars aligned to product launches and promotions.',
@@ -997,7 +1011,7 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
     organization: 'Westminster Consultancy',
     engagementType: 'Contract · FinTech, Mobile & Web Apps',
     description:
-      'Owned end-to-end UX across a four-product fintech and property ecosystem — Ayuuto (savings-circle OS), Ayuuto Wallet & Agents (multi-rail payments), PlotPay (shared bills), and Westminster Tenants.',
+      'I designed screens and user flows for savings groups, wallets, shared bills and property management.',
     lensType: 'design',
     highlights: [
       'Designed role-aware journeys for member, treasurer, admin, agent, and sponsor surfaces.',
@@ -1013,7 +1027,7 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
     organization: 'Sauti AI (now Worklin)',
     engagementType: 'Remote · AI Agents for Retail & E-commerce',
     description:
-      'Worked across product design, growth, and engineering for an AI-agent platform serving retail and e-commerce teams.',
+      'I prototyped and tested AI tools for retailers and designed landing pages, guides and pitch decks.',
     lensType: 'fused',
     highlights: [
       'Ran design sprints, prototyping, and usability testing across AI-agent workflows.',

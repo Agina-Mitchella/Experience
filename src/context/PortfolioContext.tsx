@@ -159,7 +159,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioDataState = {
     subline: MITCHELLA_INFO.tagline,
     ctaButtonText: 'Explore my work',
     ctaLink: '#work',
-    heroImage: '/images/mitchella-portrait.jpg',
+    heroImage: '/images/mitchella-studio.webp',
     badgeText: MITCHELLA_INFO.title,
     locationText: MITCHELLA_INFO.location,
     quoteText:
@@ -303,6 +303,10 @@ function sanitizeCaseStudies(input: any): CaseStudy[] {
         engineeringHighlights: Array.isArray(cs?.engineeringHighlights) ? cs.engineeringHighlights : [],
       };
     });
+
+  // Older saved portfolios predate the email project.
+  const email = CASE_STUDIES.find(study => study.id === 'endurance-wellness');
+  if (email && !cleaned.some(study => study.id === email.id)) cleaned.splice(1, 0, email);
 
   // Always ensure both reusable unpublished marketing templates exist
   for (const tpl of DEFAULT_PORTFOLIO_DATA.caseStudies.filter((c) => c.isTemplate)) {

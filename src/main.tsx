@@ -11,3 +11,4 @@ createRoot(document.getElementById('root')!).render(
     </PortfolioDataProvider>
   </StrictMode>,
 );
+import './portfolio.css';
