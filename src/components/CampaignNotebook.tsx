@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { Download, Plus, X } from 'lucide-react';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { Download, Plus } from 'lucide-react';
 import campaigns from '../data/campaigns.json';
 import './CampaignNotebook.css';
 
@@ -8,33 +8,10 @@ function selectedId() {
   return campaigns.find(project => project.id === id)?.id;
 }
 
-function CampaignStory({ project }: { project: typeof campaigns[number] }) {
-  return (
-    <div className="notebook-grid">
-      <div className="notebook-preview" style={{ backgroundColor: project.color }}>
-        <figure>
-          <figcaption>{project.brand} · {project.format}</figcaption>
-          <img src={'/work-samples/' + project.id + '.webp'} loading="lazy" width="190" height="190" alt="" />
-          <h3>{project.headline}</h3>
-          <p>{project.copy}</p>
-          {project.id === 'truly-beauty' && (
-            <div className="sample-field"><X size={18} aria-hidden="true" />Email address</div>
-          )}
-          {project.tags ? project.tags.map(([name, value]) =>
-            <code key={name}>{name} <b>{value}</b></code>
-          ) : <span>{project.action}</span>}
-        </figure>
-      </div>
-      <div className="campaign-story">
-        <h3>{project.topic}</h3>
-        <p>{project.brief}</p>
-        <h4>My approach</h4>
-        <p>{project.decision}</p>
-        <h4>{project.tags ? 'How I’d check it' : 'What I’d measure'}</h4>
-        <p>{project.test}</p>
-      </div>
-    </div>
-  );
+const StudyReader = lazy(() => import('./StudyReader'));
+
+function downloadUrl(id: string) {
+  return '/work-samples/mitchella-agina-' + id + '.pdf?edition=full';
 }
 
 export function CampaignNotebook() {
@@ -55,16 +32,18 @@ export function CampaignNotebook() {
     return () => window.removeEventListener('popstate', restore);
   }, []);
 
-  function toggle(id: string) {
+  function toggle(id: string, returnFocus = false) {
     const next = active === id ? undefined : id;
     setActive(next);
     const url = new URL(window.location.href);
     if (next) url.searchParams.set('campaign', next);
     else url.searchParams.delete('campaign');
     url.hash = 'campaigns';
-    if (next) {
+    if (next || returnFocus) {
       requestAnimationFrame(() => {
-        document.getElementById('campaign-' + id)?.scrollIntoView({ block: 'start' });
+        const article = document.getElementById('campaign-' + id);
+        if (returnFocus) article?.querySelector('button')?.focus({ preventScroll: true });
+        article?.scrollIntoView({ block: 'start', behavior: 'instant' });
       });
     }
     if (url.protocol === 'https:' || url.protocol === 'http:') {
@@ -75,24 +54,29 @@ export function CampaignNotebook() {
   return (
     <section className="wrap section-space notebook" id="campaigns" tabIndex={-1} aria-labelledby="notebook-title">
       <h2 id="notebook-title">Email &amp; Klaviyo case studies</h2>
-      <p>Seven collaborative projects with new copy and illustrations. Tap a title to read the case study.</p>
+      <p>Open a project to read every page. Results reflect the work of the team.</p>
       {campaigns.map(project => (
         <article key={project.id} id={'campaign-' + project.id} className="campaign">
           <div className="campaign-row">
             <button type="button" aria-expanded={active === project.id} aria-controls={'story-' + project.id}
               onClick={() => toggle(project.id)}>
-              <img src={'/work-samples/' + project.id + '.webp'} width="64" height="64" alt="" loading="lazy" />
+              <img src={project.id === 'email-design' ? '/images/journey-retain.jpg' : '/work-samples/' + project.id + '.webp'} width="64" height="64" alt="" loading="lazy" />
               <strong>{project.brand}</strong>
-              <span>{project.topic}</span>
+              <span>{project.topic} · {project.pages} pages</span>
               <Plus size={20} aria-hidden="true" />
             </button>
-            <a href={'/work-samples/mitchella-agina-' + project.id + '.pdf'} download
+            <a href={downloadUrl(project.id)} download
               aria-label={'Download ' + project.brand + ' PDF'}>
               PDF <Download size={16} aria-hidden="true" />
             </a>
           </div>
           <div id={'story-' + project.id} hidden={active !== project.id}>
-            <CampaignStory project={project} />
+            {active === project.id && (
+              <Suspense fallback={<p role="status">Opening case study…</p>}>
+                <StudyReader url={downloadUrl(project.id)} title={project.brand}
+                  chapters={project.chapters} onClose={() => toggle(project.id, true)} />
+              </Suspense>
+            )}
           </div>
         </article>
       ))}

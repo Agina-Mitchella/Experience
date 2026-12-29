@@ -158,7 +158,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({
         {study.id === 'endurance-wellness' && (
           <button type="button" onClick={() => onOpenCampaign(study.id)}
             className="text-link inline-flex items-center gap-2">
-            Explore the welcome email concept <ArrowRight size={18} aria-hidden="true" />
+            Read the full email and SMS strategy <ArrowRight size={18} aria-hidden="true" />
           </button>
         )}
       </header>

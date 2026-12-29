@@ -2,92 +2,341 @@
   {
     "id": "endurance-wellness",
     "brand": "Endurance Wellness",
-    "topic": "Welcome flow",
-    "color": "#dcd2fa",
-    "brief": "A new subscriber has a welcome offer and a very practical question. What do I do with a jar of sea moss gel?",
-    "decision": "I’d show the offer as soon as someone signs up. That frees up the next email for one useful idea. A single illustration and a recipe link give a first-time buyer somewhere to start.",
-    "test": "Compare clicks to the recipe and first orders against a welcome email that leads with the discount.",
-    "format": "Welcome email",
-    "headline": "Meet your morning smoothie’s new plus-one.",
-    "copy": "Banana, mango, a splash of oat milk. Curious where sea moss gel fits in?",
-    "action": "See the recipe"
+    "topic": "Email & SMS strategy",
+    "pages": 12,
+    "chapters": [
+      {
+        "page": 1,
+        "title": "Lifecycle strategy"
+      },
+      {
+        "page": 3,
+        "title": "Design and signup forms"
+      },
+      {
+        "page": 5,
+        "title": "Email and SMS welcome flows"
+      },
+      {
+        "page": 7,
+        "title": "Browse, cart and checkout"
+      },
+      {
+        "page": 9,
+        "title": "Post-purchase and winback"
+      },
+      {
+        "page": 11,
+        "title": "Next steps"
+      }
+    ]
   },
   {
     "id": "cushionaire",
     "brand": "Cushionaire",
-    "topic": "Klaviyo product audit",
-    "color": "#f8d579",
-    "brief": "A popular clog draws plenty of product views. What might be keeping people from picking a size?",
-    "decision": "I’d compare frequently viewed styles with the ones shoppers actually order, then check stock by size. For a clog with sizes available, I’d test a fit guide in the browse reminder.",
-    "test": "Compare orders per email recipient with a product-only reminder. Check size-related returns too.",
-    "format": "Browse reminder",
-    "headline": "Between two sizes?",
-    "copy": "Grab a pencil and a piece of paper. We’ll help you measure your feet before you pick your clogs.",
-    "action": "Find my size"
+    "topic": "Klaviyo audit",
+    "pages": 31,
+    "chapters": [
+      {
+        "page": 1,
+        "title": "Product analysis"
+      },
+      {
+        "page": 8,
+        "title": "Product recommendations"
+      },
+      {
+        "page": 11,
+        "title": "Campaign audit"
+      },
+      {
+        "page": 16,
+        "title": "Welcome series"
+      },
+      {
+        "page": 19,
+        "title": "SMS messages"
+      },
+      {
+        "page": 24,
+        "title": "Order and delivery emails"
+      },
+      {
+        "page": 28,
+        "title": "Flow benchmarks"
+      }
+    ]
   },
   {
     "id": "fly-boutique",
     "brand": "Fly Boutique",
-    "topic": "Audience segmentation",
-    "color": "#ffc8ca",
-    "brief": "The boutique has fresh arrivals throughout the week. A regular shopper and someone who last bought in spring may want different amounts of email.",
-    "decision": "I’d use recent clicks and purchases to split the list in Klaviyo. Frequent shoppers get individual drops. Less active readers get a Friday edit with one standout piece and two ways to wear it.",
-    "test": "Compare weekly orders and unsubscribes per subscriber in each group as send frequency changes.",
-    "format": "Weekly edit",
-    "headline": "One cardigan, two weekend plans.",
-    "copy": "Button it up with denim for Friday dinner. Throw it over a slip dress for Sunday brunch.",
-    "action": "Shop both looks"
+    "topic": "Segmentation & deliverability",
+    "pages": 23,
+    "chapters": [
+      {
+        "page": 1,
+        "title": "The brand"
+      },
+      {
+        "page": 5,
+        "title": "Starting metrics"
+      },
+      {
+        "page": 7,
+        "title": "List use and deliverability"
+      },
+      {
+        "page": 13,
+        "title": "Audience segmentation"
+      },
+      {
+        "page": 19,
+        "title": "Automated flows"
+      },
+      {
+        "page": 21,
+        "title": "Results"
+      }
+    ]
   },
   {
     "id": "truly-beauty",
     "brand": "Truly Beauty",
-    "topic": "Website signup form",
-    "color": "#d5dfa1",
-    "brief": "A signup form can cover the very product someone came to see, especially on a phone. When is an invitation useful?",
-    "decision": "I’d wait until a visitor browses a second body-care product, then offer a guide to layering the two. The mobile form asks only for an email address and keeps the close option in reach.",
-    "test": "Test against a timed popup. Track signups per visitor alongside product views and adds to cart.",
-    "format": "Mobile signup",
-    "headline": "Scrub or butter first?",
-    "copy": "Get our three-step body-care guide and occasional product emails in your inbox.",
-    "action": "Send me the guide"
+    "topic": "Signup forms & retention",
+    "pages": 32,
+    "chapters": [
+      {
+        "page": 1,
+        "title": "Brand and goals"
+      },
+      {
+        "page": 6,
+        "title": "Signup experience"
+      },
+      {
+        "page": 14,
+        "title": "Customer quiz"
+      },
+      {
+        "page": 18,
+        "title": "Segments and scoring"
+      },
+      {
+        "page": 21,
+        "title": "Welcome series"
+      },
+      {
+        "page": 25,
+        "title": "Cart recovery"
+      },
+      {
+        "page": 27,
+        "title": "Order fulfilment"
+      },
+      {
+        "page": 28,
+        "title": "Subscription bundles"
+      },
+      {
+        "page": 32,
+        "title": "Results"
+      }
+    ]
   },
   {
     "id": "lifely",
     "brand": "Lifely",
-    "topic": "Welcome series copy",
-    "color": "#ffc7a2",
-    "brief": "Choosing a sofa takes time. Before thinking about a discount, a shopper may need to know if there’s still room to walk around it.",
-    "decision": "I’d follow the founder’s welcome with a measuring exercise. The next email explains materials and care, then the fourth brings back the offer for readers still deciding.",
-    "test": "Track visits to the size guide, then compare sofa orders over a month for readers who received each version.",
-    "format": "Welcome email 02",
-    "headline": "Try the sofa before it arrives.",
-    "copy": "Mark its footprint with masking tape. Now walk from the door to your favourite seat. Still enough room?",
-    "action": "Check the dimensions"
+    "topic": "Furniture retail lifecycle",
+    "pages": 22,
+    "chapters": [
+      {
+        "page": 1,
+        "title": "The brief"
+      },
+      {
+        "page": 5,
+        "title": "Starting metrics"
+      },
+      {
+        "page": 7,
+        "title": "Signup and welcome series"
+      },
+      {
+        "page": 15,
+        "title": "Checkout recovery"
+      },
+      {
+        "page": 16,
+        "title": "Post-purchase emails"
+      },
+      {
+        "page": 19,
+        "title": "Campaigns"
+      },
+      {
+        "page": 21,
+        "title": "Six-month results"
+      }
+    ]
   },
   {
     "id": "kraymer",
     "brand": "Kraymer",
-    "topic": "Post-purchase email",
-    "color": "#e0d4fc",
-    "brief": "Someone has just bought a collectible pin. What could make a second email feel as personal as their first choice?",
-    "decision": "I’d use the first order to pick a companion pin and filter out items already owned. In this example, the sun and moon sit side by side so the pairing makes sense at a glance.",
-    "test": "Compare second orders within 30 days against a general bestsellers email. Check repeat recommendations for duplicates.",
-    "format": "After delivery",
-    "headline": "A little moon for your sun.",
-    "copy": "Your sunshine pin has a night owl for a neighbour. Wear them together on a jacket collar.",
-    "action": "Meet the moon pin"
+    "topic": "Retention audit",
+    "pages": 62,
+    "chapters": [
+      {
+        "page": 1,
+        "title": "Product performance"
+      },
+      {
+        "page": 11,
+        "title": "Lifecycle placement"
+      },
+      {
+        "page": 15,
+        "title": "Campaign analysis"
+      },
+      {
+        "page": 21,
+        "title": "Timing and messaging"
+      },
+      {
+        "page": 31,
+        "title": "Send calendar"
+      },
+      {
+        "page": 34,
+        "title": "Flow audit"
+      },
+      {
+        "page": 44,
+        "title": "Priorities"
+      },
+      {
+        "page": 46,
+        "title": "Flow performance"
+      },
+      {
+        "page": 57,
+        "title": "Missing flows"
+      },
+      {
+        "page": 60,
+        "title": "Action plan"
+      },
+      {
+        "page": 62,
+        "title": "Klaviyo snapshot"
+      }
+    ]
   },
   {
     "id": "dr-rachael",
     "brand": "Dr. Rachael Institute",
-    "topic": "Klaviyo & Shopify reporting",
-    "color": "#f7d573",
-    "brief": "Klaviyo and Shopify showed different sales totals. Before judging the email creative, the team needed to know which purchases each platform counted.",
-    "decision": "I’d line up dates and order IDs, check refunds and compare attribution windows. For the next send, I’d tag each link so the headline and button clicks can be traced separately.",
-    "test": "Run a test order through both reports. Confirm the link tags survive checkout and document any remaining difference.",
-    "format": "Link tracking example",
-    "headline": "One email, two paths.",
-    "copy": "Use the same campaign name for both links. Change just the content tag to see where readers clicked.",
-    "tags": [["utm_campaign", "welcome_01"], ["utm_content", "headline or button"]]
+    "topic": "Klaviyo & Shopify audit",
+    "pages": 65,
+    "chapters": [
+      {
+        "page": 1,
+        "title": "Revenue attribution"
+      },
+      {
+        "page": 3,
+        "title": "Product analysis"
+      },
+      {
+        "page": 9,
+        "title": "Campaigns"
+      },
+      {
+        "page": 20,
+        "title": "Campaign recommendations"
+      },
+      {
+        "page": 27,
+        "title": "Audience segments"
+      },
+      {
+        "page": 35,
+        "title": "Acquisition"
+      },
+      {
+        "page": 44,
+        "title": "Conversion paths"
+      },
+      {
+        "page": 51,
+        "title": "Flow redesign"
+      },
+      {
+        "page": 60,
+        "title": "Email and SMS report"
+      },
+      {
+        "page": 65,
+        "title": "Klaviyo snapshot"
+      }
+    ]
+  },
+  {
+    "id": "email-design",
+    "brand": "Email design collection",
+    "topic": "Creative work & brand results",
+    "pages": 16,
+    "chapters": [
+      {
+        "page": 1,
+        "title": "Design collection"
+      },
+      {
+        "page": 2,
+        "title": "ARMRA"
+      },
+      {
+        "page": 3,
+        "title": "Outer"
+      },
+      {
+        "page": 4,
+        "title": "Thrive"
+      },
+      {
+        "page": 5,
+        "title": "Multi-brand emails"
+      },
+      {
+        "page": 6,
+        "title": "Ritual"
+      },
+      {
+        "page": 7,
+        "title": "Snif"
+      },
+      {
+        "page": 8,
+        "title": "Dr. Rachael"
+      },
+      {
+        "page": 9,
+        "title": "Hangaritas"
+      },
+      {
+        "page": 10,
+        "title": "Brand results"
+      },
+      {
+        "page": 14,
+        "title": "My Pet Chicken"
+      },
+      {
+        "page": 15,
+        "title": "Design and copy"
+      },
+      {
+        "page": 16,
+        "title": "Hangaritas snapshot"
+      }
+    ]
   }
 ]
