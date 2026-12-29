@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import type { CaseStudy } from '../types';
+import { CampaignNotebook } from './CampaignNotebook';
 
 const categories = {
   'Web & E-commerce': 'Websites',
@@ -66,6 +67,7 @@ export function SelectedWorkSection({ caseStudies, onOpenCaseStudy }: {
           </a>
         ))}
       </div>
+      {(active === 'All' || active === 'Campaigns') && <CampaignNotebook />}
     </section>
   );
 }
