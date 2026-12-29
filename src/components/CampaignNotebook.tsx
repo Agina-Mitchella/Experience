@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-react';
+import { ChevronDown, ArrowUpRight, X } from 'lucide-react';
 import campaigns from '../data/campaigns.json';
 import './CampaignNotebook.css';
 
@@ -12,7 +12,6 @@ export function CampaignNotebook() {
   const [position, setPosition] = useState(initialProject);
   const current = campaigns[position];
   const section = useRef<HTMLElement>(null);
-  const index = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (window.location.hash === '#campaigns') {
@@ -22,12 +21,6 @@ export function CampaignNotebook() {
     window.addEventListener('popstate', restore);
     return () => window.removeEventListener('popstate', restore);
   }, []);
-
-  useEffect(() => {
-    const rail = index.current;
-    const button = rail?.children[position] as HTMLButtonElement | undefined;
-    if (rail && button) rail.scrollLeft = button.offsetLeft + (button.offsetWidth - rail.clientWidth) / 2;
-  }, [position]);
 
   function selectProject(next: number) {
     setPosition(next);
@@ -40,31 +33,25 @@ export function CampaignNotebook() {
   return (
     <section className="wrap section-space notebook" id="campaigns" ref={section} aria-labelledby="notebook-title">
       <div className="notebook-heading">
-        <h2 id="notebook-title">Email &amp; Klaviyo</h2>
-        <div className="notebook-controls">
-          <button type="button" disabled={position === 0} onClick={() => selectProject(position - 1)} aria-label="Previous campaign">
-            <ArrowLeft size={20} aria-hidden="true" />
-          </button>
-          {position + 1} / {campaigns.length}
-          <button type="button" disabled={position === campaigns.length - 1} onClick={() => selectProject(position + 1)} aria-label="Next campaign">
-            <ArrowRight size={20} aria-hidden="true" />
-          </button>
+        <div>
+          <h2 id="notebook-title">Email &amp; Klaviyo</h2>
+          <p>Seven team projects I’ve reimagined with new copy and illustrations.</p>
         </div>
-      </div>
-      <p>Seven team projects, reimagined with new copy and illustrations for my portfolio.</p>
-      <div className="notebook-index" ref={index} role="group" aria-label="Choose a campaign">
-        {campaigns.map((campaign, i) => (
-          <button key={campaign.id} type="button" aria-pressed={position === i}
-            aria-controls="campaign-preview" onClick={() => selectProject(i)}>
-            <img src={'/work-samples/' + campaign.id + '.webp'} loading="lazy" width="58" height="58" alt="" />
-            {campaign.brand}
-          </button>
-        ))}
+        <label className="campaign-choice">
+          <span className="sr-only">Choose a campaign</span>
+          <select value={position} onChange={e => selectProject(Number(e.currentTarget.value))}
+            aria-controls="campaign-preview">
+            {campaigns.map((project, i) => (
+              <option key={project.id} value={i}>{project.brand}</option>
+            ))}
+          </select>
+          <ChevronDown size={18} aria-hidden="true" />
+        </label>
       </div>
       <article className="notebook-grid" id="campaign-preview" aria-live="polite" aria-atomic="true">
         <div className="notebook-preview" style={{ backgroundColor: current.color }}>
           <figure>
-            <figcaption>{current.format}</figcaption>
+            <figcaption>{current.brand} · {current.format}</figcaption>
             <img src={'/work-samples/' + current.id + '.webp'} loading="lazy" width="190" height="190" alt="" />
             <h3>{current.headline}</h3>
             <p>{current.copy}</p>
@@ -77,8 +64,7 @@ export function CampaignNotebook() {
           </figure>
         </div>
         <div className="campaign-story">
-          <p className="hand">{current.topic}</p>
-          <h3>{current.brand}</h3>
+          <h3>{current.topic}</h3>
           <p>{current.brief}</p>
           <h4>My approach</h4>
           <p>{current.decision}</p>

@@ -31,7 +31,7 @@ export function Navbar({ isCaseStudyPage, onNavigateHome }: NavbarProps) {
       if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false);
     }}>
       <div className="wrap mast-inner">
-        <a className="signature" href="/#top" onClick={e => follow(e,'top')}>
+        <a className="signature" href={isCaseStudyPage ? '/#top' : '#top'} onClick={e => follow(e,'top')}>
           <img src="/bloom.svg" width="36" height="36" alt="" />
           {data.header.name}
         </a>
@@ -40,9 +40,9 @@ export function Navbar({ isCaseStudyPage, onNavigateHome }: NavbarProps) {
           onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
         <nav aria-label="Main" id="menu" data-open={open}>
           {data.header.navLinks.filter(link => link.id !== 'contact').map(({id,label}) =>
-            <a key={id} href={'/#' + id} onClick={e => follow(e,id)}>{label}</a>
+            <a key={id} href={(isCaseStudyPage ? '/' : '') + '#' + id} onClick={e => follow(e,id)}>{label}</a>
           )}
-          <a className="pill" href="/#contact" onClick={e => follow(e,'contact')}>Let’s talk <ArrowUpRight size={18}/></a>
+          <a className="pill" href={isCaseStudyPage ? '/#contact' : '#contact'} onClick={e => follow(e,'contact')}>Let’s talk <ArrowUpRight size={18}/></a>
         </nav>
       </div>
     </header>

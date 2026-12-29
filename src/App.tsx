@@ -4,9 +4,7 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { SelectedWorkSection } from './components/SelectedWorkSection';
 import { CampaignNotebook } from './components/CampaignNotebook';
-import { ExpertiseSection } from './components/ExpertiseSection';
 import { AboutSection } from './components/AboutSection';
-import { ExperienceSection } from './components/ExperienceSection';
 
 import { ContactSection } from './components/ContactSection';
 import { CaseStudyPage } from './components/CaseStudyPage';
@@ -46,6 +44,7 @@ export default function App() {
   const caseStudies = data.caseStudies.filter(study => !study.isTemplate);
 
   const [route, setRoute] = useState(parseRoute);
+  const [showAllProjects, setShowAllProjects] = useState(false);
   const [isBookingOpen, setIsBookingOpen] = useState(false);
 
   // Sync browser back/forward navigation and Cmd/Ctrl+Shift+A admin shortcut
@@ -176,51 +175,21 @@ export default function App() {
             <SelectedWorkSection
               caseStudies={caseStudies}
               onOpenCaseStudy={openCaseStudy}
+              expanded={showAllProjects}
+              setExpanded={setShowAllProjects}
             />
             <CampaignNotebook />
-            <ExpertiseSection />
             <AboutSection />
-            <ExperienceSection />
             <ContactSection onOpenBooking={() => setIsBookingOpen(true)} />
           </>
         )}
       </main>
 
-      <footer className="bg-[#132219] text-[#CBD5CE] py-10 px-5 sm:px-8 border-t border-[#F7F3EC]/10">
-        <div className="wrap flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs sm:text-sm">
-          <div className="space-y-1">
-            <p className="text-[#F7F3EC] font-medium">
-              © {new Date().getFullYear()} {MITCHELLA_INFO.name}
-            </p>
-            <p className="text-xs text-[#CBD5CE]/80">
-              Growth & Digital Experience Designer · Nairobi, Kenya · Remote Worldwide
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-6">
-            <a
-              href={`mailto:${MITCHELLA_INFO.email}`}
-              className="hover:text-[#F7F3EC] transition-colors"
-            >
-              {MITCHELLA_INFO.email}
-            </a>
-            <a
-              href={MITCHELLA_INFO.socials.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[#F7F3EC] transition-colors"
-            >
-              LinkedIn
-            </a>
-            <a
-              href={MITCHELLA_INFO.socials.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[#F7F3EC] transition-colors"
-            >
-              GitHub
-            </a>
-          </div>
+      <footer className="wrap site-footer">
+        <span>© {new Date().getFullYear()} {MITCHELLA_INFO.name}</span>
+        <div>
+          <a href={MITCHELLA_INFO.socials.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href={MITCHELLA_INFO.socials.github} target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </footer>
 
