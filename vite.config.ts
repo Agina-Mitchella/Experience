@@ -2,10 +2,24 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 import {defineConfig} from 'vite';
+import studies from './src/data/campaigns.json';
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [react(), tailwindcss(), {
+      name: 'portfolio-study-pages',
+      async writeBundle({ dir }) {
+        const { buildPages } = await import('./scripts/study-pages.mjs');
+        await buildPages(studies, dir || 'dist');
+      },
+      configureServer(server) {
+        server.middlewares.use('/reader-pages', (req, res, next) => {
+          import('./scripts/study-pages.mjs')
+            .then(({ servePage }) => servePage(studies, req.url || '', res, next))
+            .catch(next);
+        });
+      },
+    }],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

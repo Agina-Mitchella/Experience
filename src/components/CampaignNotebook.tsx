@@ -1,5 +1,6 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Download, Plus } from 'lucide-react';
+import StudyReader from './StudyReader';
 import campaigns from '../data/campaigns.json';
 import './CampaignNotebook.css';
 
@@ -7,8 +8,6 @@ function selectedId() {
   const id = new URLSearchParams(window.location.search).get('campaign');
   return campaigns.find(project => project.id === id)?.id;
 }
-
-const StudyReader = lazy(() => import('./StudyReader'));
 
 function downloadUrl(id: string) {
   return '/work-samples/mitchella-agina-' + id + '.pdf?edition=full';
@@ -72,10 +71,7 @@ export function CampaignNotebook() {
           </div>
           <div id={'story-' + project.id} hidden={active !== project.id}>
             {active === project.id && (
-              <Suspense fallback={<p role="status">Opening case study…</p>}>
-                <StudyReader url={downloadUrl(project.id)} title={project.brand}
-                  chapters={project.chapters} onClose={() => toggle(project.id, true)} />
-              </Suspense>
+              <StudyReader study={project} onClose={() => toggle(project.id, true)} />
             )}
           </div>
         </article>
