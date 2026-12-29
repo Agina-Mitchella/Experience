@@ -29,7 +29,8 @@
         "page": 11,
         "title": "Next steps"
       }
-    ]
+    ],
+    "ratio": 1.63095
   },
   {
     "id": "cushionaire",
@@ -65,7 +66,8 @@
         "page": 28,
         "title": "Flow benchmarks"
       }
-    ]
+    ],
+    "ratio": 0.75462
   },
   {
     "id": "fly-boutique",
@@ -97,7 +99,8 @@
         "page": 21,
         "title": "Results"
       }
-    ]
+    ],
+    "ratio": 1.18444
   },
   {
     "id": "truly-beauty",
@@ -141,7 +144,8 @@
         "page": 32,
         "title": "Results"
       }
-    ]
+    ],
+    "ratio": 1.18444
   },
   {
     "id": "lifely",
@@ -177,7 +181,8 @@
         "page": 21,
         "title": "Six-month results"
       }
-    ]
+    ],
+    "ratio": 1.18444
   },
   {
     "id": "kraymer",
@@ -229,7 +234,8 @@
         "page": 62,
         "title": "Klaviyo snapshot"
       }
-    ]
+    ],
+    "ratio": 0.75462
   },
   {
     "id": "dr-rachael",
@@ -277,7 +283,8 @@
         "page": 65,
         "title": "Klaviyo snapshot"
       }
-    ]
+    ],
+    "ratio": 0.75462
   },
   {
     "id": "email-design",
@@ -337,6 +344,7 @@
         "page": 16,
         "title": "Hangaritas snapshot"
       }
-    ]
+    ],
+    "ratio": 1.63095
   }
 ]
