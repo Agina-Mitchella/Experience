@@ -3,6 +3,7 @@ import { CaseStudy } from './types';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { SelectedWorkSection } from './components/SelectedWorkSection';
+import { CampaignNotebook } from './components/CampaignNotebook';
 import { ExpertiseSection } from './components/ExpertiseSection';
 import { AboutSection } from './components/AboutSection';
 import { ExperienceSection } from './components/ExperienceSection';
@@ -176,6 +177,7 @@ export default function App() {
               caseStudies={caseStudies}
               onOpenCaseStudy={openCaseStudy}
             />
+            <CampaignNotebook />
             <ExpertiseSection />
             <AboutSection />
             <ExperienceSection />
