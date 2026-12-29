@@ -146,9 +146,8 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioDataState = {
     tagline: MITCHELLA_INFO.title,
     navLinks: [
       { id: 'work', label: 'Work', href: '#work' },
-      { id: 'expertise', label: 'Expertise', href: '#expertise' },
+      { id: 'campaigns', label: 'Email & Klaviyo', href: '#campaigns' },
       { id: 'about', label: 'About', href: '#about' },
-      { id: 'experience', label: 'Experience', href: '#experience' },
       { id: 'contact', label: 'Contact', href: '#contact' },
     ],
     ctaButtonText: 'Get in touch',
