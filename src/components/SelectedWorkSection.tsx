@@ -1,5 +1,4 @@
-import { useRef } from 'react';
-import { ArrowUpRight, ChevronDown } from 'lucide-react';
+import { ArrowUpRight, ArrowDown } from 'lucide-react';
 import type { CaseStudy } from '../types';
 
 export function ProjectArt({ study }: { study: CaseStudy }) {
@@ -17,24 +16,25 @@ export function ProjectArt({ study }: { study: CaseStudy }) {
   return <img src={study.heroImage} alt="" loading="lazy" />;
 }
 
-export function SelectedWorkSection({ caseStudies, onOpenCaseStudy, expanded, setExpanded }: {
+export function SelectedWorkSection({ caseStudies, onOpenCaseStudy }: {
   caseStudies: CaseStudy[];
   onOpenCaseStudy: (study: CaseStudy) => void;
-  expanded: boolean;
-  setExpanded: (expanded: boolean) => void;
 }) {
-  const firstExtra = useRef<HTMLAnchorElement>(null);
-  const featured = ['sol-ecommerce', 'endurance-wellness'];
-  const projects = [...caseStudies].sort((a, b) =>
-    Number(featured.includes(b.id)) - Number(featured.includes(a.id)));
-  const visible = expanded ? projects : projects.slice(0, 2);
-
   return (
-    <section id="work" className="wrap section-space">
-      <h2>Selected work</h2>
+    <section id="work" className="wrap section-space" tabIndex={-1} aria-labelledby="work-title">
+      <div className="work-heading">
+        <h2 id="work-title">Projects</h2>
+        <a href="#campaigns" onClick={event => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          const campaigns = document.getElementById('campaigns');
+          campaigns?.focus({ preventScroll: true });
+          campaigns?.scrollIntoView({ block: 'start' });
+        }}>Email case studies <ArrowDown size={16} aria-hidden="true" /></a>
+      </div>
       <div className="work-grid" id="project-list">
-        {visible.map((study, i) => (
-          <a className="project" key={study.id} ref={i === 2 ? firstExtra : null}
+        {caseStudies.map(study => (
+          <a className="project" key={study.id}
             href={'/work/' + encodeURIComponent(study.slug || study.id)}
             onClick={e => {
               if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
@@ -47,23 +47,6 @@ export function SelectedWorkSection({ caseStudies, onOpenCaseStudy, expanded, se
           </a>
         ))}
       </div>
-      {projects.length > 2 && (
-        <button type="button" className="expand-work" aria-expanded={expanded} aria-controls="project-list"
-          onClick={() => {
-            setExpanded(!expanded);
-            requestAnimationFrame(() => {
-              if (!expanded) {
-                firstExtra.current?.focus({ preventScroll: true });
-                firstExtra.current?.scrollIntoView({ block: 'nearest' });
-              } else {
-                document.getElementById('work')?.scrollIntoView();
-              }
-            });
-          }}>
-          {expanded ? 'Show fewer projects' : 'More projects'}
-          <ChevronDown size={18} aria-hidden="true" />
-        </button>
-      )}
     </section>
   );
 }

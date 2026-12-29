@@ -31,7 +31,6 @@ export const MITCHELLA_INFO = {
   phone: '+254 742 643 602',
   whatsapp: '+254 702 364 758',
   whatsappUrl: 'https://wa.me/254702364758',
-  portfolioUrl: 'https://mitchella-agina-portfolio.vercel.app/',
   hobbies: [
     {
       id: 'reading',

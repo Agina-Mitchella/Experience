@@ -23,6 +23,7 @@ interface CaseStudyPageProps {
   study: CaseStudy;
   allStudies: CaseStudy[];
   onBackToWork: () => void;
+  onOpenCampaign: (id: string) => void;
   onSelectStudy: (study: CaseStudy) => void;
   onGetInTouch: () => void;
 }
@@ -31,6 +32,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({
   study,
   allStudies,
   onBackToWork,
+  onOpenCampaign,
   onSelectStudy,
   onGetInTouch,
 }) => {
@@ -154,10 +156,10 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({
 
         <p className="font-medium">{study.role}</p>
         {study.id === 'endurance-wellness' && (
-          <a href="/#campaigns"
+          <button type="button" onClick={() => onOpenCampaign(study.id)}
             className="text-link inline-flex items-center gap-2">
-            Explore the welcome email concept <ArrowUpRight size={18} aria-hidden="true" />
-          </a>
+            Explore the welcome email concept <ArrowRight size={18} aria-hidden="true" />
+          </button>
         )}
       </header>
 

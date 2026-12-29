@@ -44,7 +44,6 @@ export default function App() {
   const caseStudies = data.caseStudies.filter(study => !study.isTemplate);
 
   const [route, setRoute] = useState(parseRoute);
-  const [showAllProjects, setShowAllProjects] = useState(false);
   const [isBookingOpen, setIsBookingOpen] = useState(false);
 
   // Sync browser back/forward navigation and Cmd/Ctrl+Shift+A admin shortcut
@@ -103,7 +102,9 @@ export default function App() {
   }, [route, activeCaseStudy]);
 
   const navigateHome = (sectionId?: string) => {
-    window.history.pushState(null, '', sectionId ? `/#${sectionId}` : '/');
+    const home = new URL('/', window.location.origin);
+    home.hash = sectionId || '';
+    window.history.pushState(null, '', home);
     setRoute({ type: 'home' });
     setTimeout(() => {
       if (sectionId) {
@@ -119,7 +120,7 @@ export default function App() {
 
   const openCaseStudy = (study: CaseStudy) => {
     const slug = study.slug || study.id;
-    window.history.pushState(null, '', `/work/${slug}`);
+    window.history.pushState(null, '', new URL('/work/' + encodeURIComponent(slug), window.location.origin));
     setRoute({ type: 'case-study', slug });
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
@@ -149,6 +150,12 @@ export default function App() {
             study={activeCaseStudy}
             allStudies={caseStudies}
             onBackToWork={() => navigateHome('work')}
+            onOpenCampaign={id => {
+              const home = new URL('/#campaigns', window.location.origin);
+              home.searchParams.set('campaign', id);
+              window.history.pushState(null, '', home);
+              setRoute({ type: 'home' });
+            }}
             onSelectStudy={openCaseStudy}
             onGetInTouch={() => navigateHome('contact')}
           />
@@ -175,8 +182,6 @@ export default function App() {
             <SelectedWorkSection
               caseStudies={caseStudies}
               onOpenCaseStudy={openCaseStudy}
-              expanded={showAllProjects}
-              setExpanded={setShowAllProjects}
             />
             <CampaignNotebook />
             <AboutSection />

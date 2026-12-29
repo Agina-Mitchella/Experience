@@ -18,6 +18,13 @@ export function Navbar({ isCaseStudyPage, onNavigateHome }: NavbarProps) {
     if (isCaseStudyPage && onNavigateHome) {
       event.preventDefault();
       onNavigateHome(id);
+      return;
+    }
+    const section = document.getElementById(id);
+    if (section) {
+      event.preventDefault();
+      section.focus({ preventScroll: true });
+      section.scrollIntoView({ block: 'start' });
     }
   }
 
