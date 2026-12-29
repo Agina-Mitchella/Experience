@@ -153,6 +153,12 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({
         </p>
 
         <p className="font-medium">{study.role}</p>
+        {study.id === 'endurance-wellness' && (
+          <a href="/work-samples/mitchella-agina-endurance-wellness.pdf" target="_blank" rel="noopener noreferrer"
+            className="text-link inline-flex items-center gap-2">
+            View welcome email concept (PDF) <ArrowUpRight size={18} aria-hidden="true" />
+          </a>
+        )}
       </header>
 
       {/* Honest Asset / Template Notice Banner */}
