@@ -271,8 +271,9 @@ function sanitizeCaseStudies(input: any): CaseStudy[] {
 
       // Match authentic redesigned case studies so stale Firestore docs don't resurrect old template leftovers
       const matchedDefault = DEFAULT_PORTFOLIO_DATA.caseStudies.find((def) => {
-        if (cs.id === def.id || cs.slug === def.slug) return true;
-        if (lower.includes('sol') && def.id === 'sol-ecommerce') return true;
+        if (cs.id === def.id || (cs.slug && cs.slug === def.slug)) return true;
+        if (lower === 'endurance wellness' && def.id === 'endurance-wellness') return true;
+        if (/\bsol\b/.test(lower) && def.id === 'sol-ecommerce') return true;
         if (lower.includes('chickmagnet') && def.id === 'chickmagnet') return true;
         if (lower.includes('monsiel') && def.id === 'monsiel') return true;
         if (lower.includes('westmin') && def.id === 'westminster-consulting') return true;
@@ -280,13 +281,7 @@ function sanitizeCaseStudies(input: any): CaseStudy[] {
         return false;
       });
 
-      if (matchedDefault) {
-        return {
-          ...matchedDefault,
-          // Preserve any custom non-data-URL or newly uploaded image only if it's genuinely newer and not an old template URL
-          heroImage: matchedDefault.heroImage,
-        };
-      }
+      if (matchedDefault) return matchedDefault;
 
       return {
         ...cs,
@@ -303,18 +298,13 @@ function sanitizeCaseStudies(input: any): CaseStudy[] {
       };
     });
 
-  // Older saved portfolios predate the email project.
-  const email = CASE_STUDIES.find(study => study.id === 'endurance-wellness');
-  if (email && !cleaned.some(study => study.id === email.id)) cleaned.splice(1, 0, email);
-
-  // Always ensure both reusable unpublished marketing templates exist
-  for (const tpl of DEFAULT_PORTFOLIO_DATA.caseStudies.filter((c) => c.isTemplate)) {
-    if (!cleaned.some((c) => c.id === tpl.id)) {
-      cleaned.push(tpl);
-    }
-  }
-
-  return cleaned.length > 0 ? cleaned : DEFAULT_PORTFOLIO_DATA.caseStudies;
+  // A cached or synced list can predate published work. Keep custom entries too.
+  const published = CASE_STUDIES.filter(study => !study.isTemplate);
+  const knownIds = new Set(published.map(study => study.id));
+  const extras = cleaned.filter(study => !knownIds.has(study.id));
+  const templates = CASE_STUDIES.filter(study =>
+    study.isTemplate && !extras.some(extra => extra.id === study.id));
+  return [...published, ...extras, ...templates];
 }
 
 export function normalizePortfolioState(input: any): PortfolioDataState {
